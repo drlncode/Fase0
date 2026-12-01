@@ -49,7 +49,7 @@ export function Avatar({ url, userUrlStatus, externalError, alt, name, className
 
     const isEmptyAvatar = !userUrlStatus;
     const showDefault = isEmptyAvatar && !!name;
-    const showShimmer = status === 'loading' && !isEmptyAvatar;
+    const showShimmer = status === 'loading' && !isEmptyAvatar && !externalError;
 
     return (
         <div className={cn('relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-strong select-none', className)}>

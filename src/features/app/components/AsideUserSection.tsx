@@ -8,7 +8,7 @@ import { SelectorIcon } from '@/shared/components/ui/Icons';
 export function AsideUserSection({ collapsed }: { collapsed: boolean }) {
     const { t } = useTranslation('app');
     const { user: { _id, name, username, avatar } } = useValidAuth();
-    const { url } = useAvatarUrl(avatar, _id);
+    const { url, onError } = useAvatarUrl(avatar, _id);
 
     const fadeClass = collapsed
         ? 'opacity-0 transition-opacity duration-75'
@@ -27,6 +27,7 @@ export function AsideUserSection({ collapsed }: { collapsed: boolean }) {
                 <Avatar
                     url={url}
                     userUrlStatus={avatar}
+                    externalError={onError}
                     alt={t('avatarAlt', { name })}
                     name={name}
                     className="h-full w-full rounded-full"

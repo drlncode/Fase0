@@ -10,7 +10,7 @@ import { NameUsernameItem } from '@/features/friends/components/NameUsernameItem
 export function ChatHeader({ participant }: { participant: UserPublicProfile }) {
     const { t } = useTranslation('chats');
     const navigate = useNavigate();
-    const avatarUrl = useAvatarUrl(participant.avatar, participant._id);
+    const { url, onError } = useAvatarUrl(participant.avatar, participant._id);
 
     return (
         <header className='flex min-w-0 items-center gap-2.5 border-b border-b-border-default bg-overlay px-1 py-2 sm:gap-3 sm:px-4'>
@@ -24,8 +24,9 @@ export function ChatHeader({ participant }: { participant: UserPublicProfile }) 
             </button>
             <Avatar
                 alt={t('list.avatarAlt', { name: participant.name.split(' ')[0] })}
-                url={avatarUrl.url}
+                url={url}
                 userUrlStatus={participant.avatar}
+                externalError={onError}
                 name={participant.name}
             />
             <div className='min-w-0 flex-1'>

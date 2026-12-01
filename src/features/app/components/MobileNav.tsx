@@ -34,7 +34,7 @@ export function MobileNav() {
     const { t } = useTranslation('app');
     const unreadChats = useChatStore(state => state.unreadChats);
     const { user: { _id, name, avatar } } = useValidAuth();
-    const { url } = useAvatarUrl(avatar, _id);
+    const { url, onError } = useAvatarUrl(avatar, _id);
     const { openInfo } = useModal();
     const { pathname } = useLocation();
     const [ searchParams ] = useSearchParams();
@@ -95,7 +95,7 @@ export function MobileNav() {
                 className={cn(itemBase, 'text-secondary hover:bg-surface/60 hover:text-primary')}
             >
                 <span className={cn(iconWrap, 'h-6.5 w-6.5 overflow-hidden rounded-full')}>
-                    <Avatar url={url} userUrlStatus={avatar} alt={t('avatarAlt', { name })} name={name} className='h-full w-full rounded-full' />
+                    <Avatar url={url} userUrlStatus={avatar} externalError={onError} alt={t('avatarAlt', { name })} name={name} className='h-full w-full rounded-full' />
                 </span>
             </button>
         </nav>
