@@ -3,7 +3,8 @@
         "avatarDeleted": "Avatar eliminado correctamente.",
         "avatarUploaded": "Avatar actualizado correctamente.",
         "avatarDeleteError": "No fue posible eliminar el avatar. Inténtalo de nuevo.",
-        "avatarUploadError": "No fue posible subir el avatar. Inténtalo de nuevo."
+        "avatarUploadError": "No fue posible subir el avatar. Inténtalo de nuevo.",
+        "imagesUnavailable": "Las imágenes no están disponibles por el momento. Inténtalo de nuevo más tarde."
     },
     "errors": {
         "avatarDelete": "No fue posible eliminar el avatar.",

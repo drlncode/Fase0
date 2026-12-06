@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
+import axios from 'axios';
 import api from '@/lib/axios';
 import { useValidAuth } from '@auth/hooks/useValidAuth';
 import { useAvatarCacheStore } from '@shared/store/useAvatarCacheStore';
+import { notifyImagesUnavailable } from '@media/lib/notifyImagesUnavailable';
 
 export function useAvatarUrl(avatar: string | null, userId: string) {
     const [ onError, setOnError ] = useState(false);
@@ -33,8 +35,12 @@ export function useAvatarUrl(avatar: string | null, userId: string) {
                 const oUrl = URL.createObjectURL(data);
                 setObjectUrl(oUrl);
                 setAvatar(userId, avatar!, data, oUrl);
-            } catch {
+            } catch (error) {
                 if (!cancelled) {
+                    if (axios.isAxiosError(error) && error.response?.status === 503) {
+                        notifyImagesUnavailable();
+                    }
+
                     setObjectUrl('');
                     setOnError(true);
                 }
