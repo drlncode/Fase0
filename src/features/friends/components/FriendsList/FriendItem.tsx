@@ -1,14 +1,12 @@
-import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { useAvatarUrl } from '@shared/hooks/useAvatarUrl';
-import { useCreateChat } from '@chats/hooks/useCreateChat';
 import { useDeleteFriend } from '@friends/hooks/useDeleteFriend';
 import { useModal } from '@/shared/hooks/useModal';
 import { CollapseableSectionItem } from '@friends/components/CollapseableSectionItem';
 import { Avatar } from '@/shared/components/Avatar';
-import { Dropdown, DropdownItem, DropdownLabel, DropdownDivider } from '@shared/components/Dropdown';
-import { NewChatPopover } from '@friends/components/FriendsList/NewChatPopover';
+import { Dropdown, DropdownItem, DropdownDivider } from '@shared/components/Dropdown';
+import { NewChatModal } from '@friends/components/FriendsList/NewChatModal';
 import { UserProfile } from '@friends/components/FriendsList/UserProfile';
 import { NameUsernameItem } from '@/features/friends/components/NameUsernameItem';
 import { MessageShareIcon, MessagePlusIcon, DotsVerticalIcon, UserIcon, TrashIcon } from '@/shared/components/ui/Icons';
@@ -24,16 +22,8 @@ export function FriendItem({ friendship }: FriendItemProps) {
     const { t } = useTranslation('friends');
     const navigate = useNavigate();
     const { url, onError } = useAvatarUrl(friendship.friend.avatar, friendship.friend._id);
-    const { status: createChatStatus, create } = useCreateChat();
     const { status: deleteFriendStatus, remove } = useDeleteFriend();
     const { openConfirm, openInfo } = useModal();
-
-    useEffect(() => {
-        if (createChatStatus.status === 'success') {
-            navigate(`/app/chat/${createChatStatus.data._id}`);
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [createChatStatus.status]);
 
     const handleOpenChat = () => {
         if (friendship.activeChatId) {
@@ -41,9 +31,12 @@ export function FriendItem({ friendship }: FriendItemProps) {
         }
     };
 
-    const handleCreateChat = async (message: string) => {
-        create(friendship.friend._id, message);
-    }
+    const handleOpenNewChat = () => {
+        openInfo({
+            title: t('friendsList.item.writeMessage'),
+            content: <NewChatModal friendship={friendship} />
+        });
+    };
 
     const handleSeeProfile = () => {
         openInfo({
@@ -82,7 +75,7 @@ export function FriendItem({ friendship }: FriendItemProps) {
             </div>
 
             <div className='flex shrink-0 items-center justify-center gap-1.75'>
-                {(friendship.activeChatId && createChatStatus.status !== 'loading') ? (
+                {friendship.activeChatId ? (
                     <FriendsActionButton
                         className='w-fit px-2.5'
                         onClick={handleOpenChat}
@@ -91,10 +84,13 @@ export function FriendItem({ friendship }: FriendItemProps) {
                         {t('friendsList.item.open')}
                     </FriendsActionButton>
                 ) : (
-                    <NewChatDropdown
-                        onSend={handleCreateChat}
-                        loading={createChatStatus.status === 'loading'}
-                    />
+                    <FriendsActionButton
+                        className='w-fit px-2.5'
+                        onClick={handleOpenNewChat}
+                    >
+                        <MessagePlusIcon size={16} />
+                        {t('friendsList.item.start')}
+                    </FriendsActionButton>
                 )}
                 <Dropdown
                     trigger={
@@ -121,32 +117,5 @@ export function FriendItem({ friendship }: FriendItemProps) {
                 </Dropdown>
             </div>
         </CollapseableSectionItem>
-    );
-}
-
-interface NewChatDropdownProps {
-    onSend: (message: string) => void | Promise<void>;
-    loading: boolean;
-}
-
-function NewChatDropdown({ onSend, loading }: NewChatDropdownProps) {
-    const { t } = useTranslation('friends');
-    return (
-        <Dropdown
-            trigger={
-                <FriendsActionButton className='w-fit px-2.5'>
-                    <MessagePlusIcon size={16} />
-                    {t('friendsList.item.start')}
-                </FriendsActionButton>
-            }
-            className='p-0'
-            placement='bottom-end'
-            minWidth={280}
-        >
-            <DropdownLabel className='pt-1.5 pb-0 pl-2.75 text-xs font-semibold text-primary/80'>
-                {t('friendsList.item.writeMessage')}
-            </DropdownLabel>
-            <NewChatPopover onSend={onSend} loading={loading} />
-        </Dropdown>
     );
 }
