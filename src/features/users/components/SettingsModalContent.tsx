@@ -81,7 +81,7 @@ export function SettingsModalContent() {
                 })}
             </nav>
 
-            <section className='min-w-0 flex-1 sm:-mr-6 sm:min-w-82'>
+            <section className='min-w-0 flex-1 sm:min-w-82'>
                 {activeTab === 'account' && <AccountContent />}
                 {activeTab === 'preferences' && <PreferencesContent />}
             </section>
