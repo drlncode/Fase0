@@ -31,7 +31,7 @@ export function CollapseableSection({
     collapsible = true
 }: CollapseableSectionProps) {
     const [open, setOpen] = useState(defaultOpen);
-    const [isHighlighting, setIsHighlighting] = useState(false);
+    const [isHighlighting, setIsHighlighting] = useState(highlight);
     const isOpen = collapsible ? open : true;
 
     useEffect(() => {
@@ -75,11 +75,14 @@ export function CollapseableSection({
 
     return (
         <section className={cn(
-            'flex min-h-0 flex-col overflow-hidden bg-overlay',
+            // `lg:border` must stay applied in every state: otherwise the border
+            // width animates to 0 while highlighting and the section loses its
+            // outline until the default border comes back.
+            'flex min-h-0 flex-col overflow-hidden bg-overlay lg:border',
             'transition-all duration-250 ease-out',
             {
                 'flex-1': isOpen,
-                'lg:border lg:border-default': !isHighlighting,
+                'lg:border-default': !isHighlighting,
                 'lg:rounded-t-lg': position === 'first',
                 'lg:rounded-b-lg': position === 'last',
                 'lg:border-primary/50': isHighlighting,
