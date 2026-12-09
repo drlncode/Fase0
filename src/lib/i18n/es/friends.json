@@ -58,7 +58,7 @@
     },
     "toast": {
         "friendRequestSent": "Solicitud de amistad enviada.",
-        "friendRequestAccepted": "Solicitud de amistad aceptada.",
+        "friendRequestAccepted": "Solicitud de amistad aceptada. \n@{{username}} ahora es tu amigo.",
         "friendRequestRejected": "Solicitud de amistad rechazada.",
         "friendRequestCancelled": "Solicitud de amistad cancelada.",
         "friendDeleted": "Amigo eliminado correctamente.",
@@ -72,8 +72,7 @@
         "friendRequestRejectedStatusError": "No fue posible rechazar la solicitud de amistad.",
         "friendRequestCancelledStatusError": "No fue posible cancelar la solicitud de amistad.",
         "friendDeletedStatusError": "No fue posible eliminar el amigo.",
-        "newFriendRequest": "Nueva solicitud de amistad. \nTienes una nueva solicitud de amistad de @{{username}}.",
-        "friendRequestAccepted": "Solicitud de amistad aceptada. \n@{{username}} ahora es tu amigo."
+        "newFriendRequest": "Nueva solicitud de amistad. \nTienes una nueva solicitud de amistad de @{{username}}."
     },
     "errors": {
         "invalidSession": "Sesión inválida.",

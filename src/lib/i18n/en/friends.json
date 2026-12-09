@@ -58,7 +58,7 @@
     },
     "toast": {
         "friendRequestSent": "Friend request sent.",
-        "friendRequestAccepted": "Friend request accepted.",
+        "friendRequestAccepted": "Friend request accepted.\n@{{username}} is now your friend.",
         "friendRequestRejected": "Friend request rejected.",
         "friendRequestCancelled": "Friend request cancelled.",
         "friendDeleted": "Friend removed successfully.",
@@ -72,8 +72,7 @@
         "friendRequestRejectedStatusError": "Could not reject friend request.",
         "friendRequestCancelledStatusError": "Could not cancel friend request.",
         "friendDeletedStatusError": "Could not remove friend.",
-        "newFriendRequest": "New friend request.\nYou have a new friend request from @{{username}}.",
-        "friendRequestAccepted": "Friend request accepted.\n@{{username}} is now your friend."
+        "newFriendRequest": "New friend request.\nYou have a new friend request from @{{username}}."
     },
     "errors": {
         "invalidSession": "Invalid session.",
