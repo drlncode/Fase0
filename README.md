@@ -1,5 +1,7 @@
 <div align="center">
-<p><font size="7"><strong>Fase0</strong></font><br><font size="3">Real time chat with friends, from the first message.</font></p>
+<img src="public/fase0-logo-white.svg#gh-dark-mode-only" alt="Fase0" width="130">
+<img src="public/fase0-logo-black.svg#gh-light-mode-only" alt="Fase0" width="130">
+<p>Real time chat with friends, from the first message.</p>
 </div>
 
 ---
