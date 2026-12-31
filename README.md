@@ -1,12 +1,18 @@
 <div align="center">
-<img src="public/fase0-logo-white.svg#gh-dark-mode-only" alt="Fase0" width="130">
-<img src="public/fase0-logo-black.svg#gh-light-mode-only" alt="Fase0" width="130">
-<p>Real time chat with friends, from the first message.</p>
+    <img src="public/fase0-icon-white.png#gh-dark-mode-only"
+        title="Fase0" alt="Fase0 logo" width="120" style="padding-bottom: 24px;" />
+    <img src="public/fase0-icon-black.png#gh-light-mode-only"
+        title="Fase0" alt="Fase0 logo" width="120" style="padding-bottom: 24px;" />
+    <h1>Fase0</h1>
+    <p>
+        Live messages, organized chats, and everything one tap away.
+    </p>
+    <a href="https://fase0.drlncode.dev/" style="text-decoration: underline;">
+        fase0.drlncode.dev
+    </a>
 </div>
 
 ---
-
-Fase0 is a web chat app for the conversations you come back to all day. Your chat list stays organized, messages land live without refreshing, and the common stuff like pinning a chat, finding a friend, or fixing a typo you just sent is always one tap away.
 
 ![Fase0 chat interface, in English, with the options menu open on a lower conversation](docs/screenshots/chat-interface.png)
 
@@ -16,11 +22,11 @@ Fase0 is a web chat app for the conversations you come back to all day. Your cha
 
 ## Highlights
 
-- **Messages that keep up with you.** Live delivery over WebSockets, optimistic sends so your own messages show up instantly, and read receipts when the other person has seen them.
-- **A chat list you can actually tame.** Search, filters for unread and favorites, pinning, and clear unread counts so nothing gets buried.
-- **Small details, done right.** Sticky date separators while you scroll, replies, time limited edits and deletes with a countdown, and destructive actions that ask before they run.
-- **Friends without the friction.** Send, cancel, accept and reject requests, search people by username, and remove friends when you need to.
-- **Made for your phone too.** Touch swipe actions on chats and messages, a collapsible desktop sidebar, bottom navigation on mobile, and English and Spanish built in.
+- Messages arrive live over WebSockets, and your own messages appear right away instead of waiting for the server's reply. Read receipts show when the other person has seen them.
+- The chat list has search, filters for unread and favorites, pinning, and an unread count on each chat.
+- Date separators stick to the top while you scroll. Replies are supported, edits and deletes for everyone are only allowed within a time limit, with the remaining time shown in the menu, and destructive actions ask for confirmation first.
+- Friend requests can be sent, canceled, accepted, and rejected. You can search people by username and remove friends.
+- On touch screens you can swipe chats and messages. The sidebar collapses on desktop, phones use bottom navigation, and the interface is available in English and Spanish.
 
 ## Features
 
@@ -64,6 +70,8 @@ Fase0 is a web chat app for the conversations you come back to all day. Your cha
 
 ## Tech Stack
 
+Client-side only: this repository contains the browser interface, and the Fase0 API that serves its data and live events is maintained separately.
+
 | | |
 |---|---|
 | **Framework** | React 19, TypeScript, Vite 8 |
@@ -78,7 +86,7 @@ Fase0 is a web chat app for the conversations you come back to all day. Your cha
 
 ## Getting Started
 
-This repository is the web client. It talks to a Fase0 API over REST for data and WebSockets for live events, so you will need a running API to sign in and chat for real.
+This repository is the web client. It loads data from a Fase0 API over REST and receives live events over WebSockets. You need that API running to sign in and send messages.
 
 ### Prerequisites
 
